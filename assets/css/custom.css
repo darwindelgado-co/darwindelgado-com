@@ -252,3 +252,28 @@ figure.insert-image figcaption p {
     margin: 2em 0;
   }
 }
+
+/* Capturas grandes: class="insert-image wide". El tema limita las imágenes a 500px de alto */
+figure.insert-image.wide {
+  display: block;
+  padding-inline: 0;
+}
+
+figure.insert-image.wide img {
+  width: auto;
+  max-width: 100%;
+  max-inline-size: 100%;
+  max-height: none;
+  max-block-size: none;
+}
+
+/* En pantallas grandes sobresalen un poco de la columna de texto */
+@media screen and (min-width: 1000px) {
+  figure.insert-image.wide {
+    width: 900px;
+    max-width: none;
+    max-inline-size: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
