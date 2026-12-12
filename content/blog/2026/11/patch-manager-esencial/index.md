@@ -1,6 +1,6 @@
 ---
 date: '2026-11-28T09:00:00-05:00'
-draft: false
+draft: true
 tags: ['aws', 'cloud', 'systems-manager', 'patch-manager', 'linux', 'soa-c03']
 title: 'Patch Manager esencial: baselines, policy y compliance'
 slug: 'patch-manager-esencial'
