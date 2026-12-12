@@ -227,31 +227,10 @@ active
             SystemdCgroup = true
 ```
 
-## snapshots
-
-Cuando las tres VMs están listas, antes de instalar Kubernetes, tomo un snapshot de cada una. Si después rompo algo para practicar, vuelvo a este punto en minutos.
-
-Con `cp1` apagada, tomo el snapshot:
-
-```bash
-virsh shutdown cp1
-virsh snapshot-create-as cp1 base-limpio --description "SO y containerd listos"
-virsh start cp1
-```
-
-Lo repito con `w1` y `w2`.
-
-Para ver los snapshots de una VM y volver a uno:
-
-```bash
-virsh snapshot-list cp1
-virsh snapshot-revert cp1 base-limpio
-```
-
 ## conclusión
 
 Con esto quedan tres VMs con Ubuntu, red fija, swap desactivado, los módulos y parámetros de red de Kubernetes, y containerd funcionando.
 
-Lo siguiente: instalar kubeadm, levantar el control plane, unir los workers y elegir la red de los pods.
+Lo siguiente: [02. Instalar kubeadm y levantar el cluster](/blog/2026/cka-02-kubeadm-levantar-cluster/).
 
 > Entorno de este post: Fedora 44, KVM con QEMU 10.2 y libvirt 12.0 (`virsh` y virt-manager), Ubuntu 24.04 en las VMs y containerd 2.2.1.
